@@ -12,9 +12,11 @@ requirements: list[str] = [
     local_pkg("ndsl", "NDSL"),
     local_pkg("pyfv3", "pyFV3"),
     local_pkg("pyshield", "pySHiELD"),
+    "click",
     "dacite",
     "f90nml",
     "numpy >= 2",
+    "pyyaml",
     "xarray",
     "zarr >= 3",
 ]

@@ -316,7 +316,7 @@ class DriverConfig:
         self,
         time: datetime | timedelta,
         restart_path: str,
-    ):
+    ) -> None:
         config_dict = dataclasses.asdict(self)
         config_dict["stencil_config"][
             "compilation_config"
@@ -354,7 +354,7 @@ class RestartConfig:
     intermediate_restart: list[int] = dataclasses.field(default_factory=list)
     save_intermediate_restart: bool = False
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if len(self.intermediate_restart) > 0:
             self.save_intermediate_restart = True
 
@@ -363,10 +363,10 @@ class RestartConfig:
         state: DriverState,
         *,
         comm: Comm,
-        time: datetime,
+        time: datetime | timedelta,
         driver_config: DriverConfig,
         restart_path: str,
-    ):
+    ) -> None:
         if self.save_restart:
             state.save_state(comm=comm, restart_path=restart_path)
             if comm.Get_rank() == 0:
@@ -384,7 +384,7 @@ class RestartConfig:
         time: datetime | timedelta,
         driver_config: DriverConfig,
         restart_path: str,
-    ):
+    ) -> None:
         if self.save_intermediate_restart and step in self.intermediate_restart:
             state.save_state(comm=comm, restart_path=restart_path)
             if comm.Get_rank() == 0:
@@ -395,19 +395,16 @@ class RestartConfig:
 
 
 class Driver:
-    def __init__(
-        self,
-        config: DriverConfig,
-    ):
+    def __init__(self, config: DriverConfig) -> None:
         """
         Initializes a pace Driver.
 
         Args:
-            config: driver configuration
-            comm: communication object behaving like mpi4py.Comm
+            config: Driver configuration
         """
-        ndsl_log.info("initializing driver")
-        self.config: DriverConfig = config
+        ndsl_log.info("Initializing driver")
+
+        self.config = config
         self.time = self.config.start_time
         self.comm_config = config.comm_config
         global_comm = config.comm_config.get_comm()
@@ -446,7 +443,7 @@ class Driver:
 
                 def exit_function(*args, **kwargs):
                     print(
-                        "Running in build-only mode and compilation finished, exiting"
+                        "Running in build-only mode and compilation finished, exiting."
                     )
                     exit(0)
 
@@ -746,14 +743,15 @@ class Driver:
         )
 
     @dace_inhibitor
-    def _callback_diagnostics(self):
+    def _callback_diagnostics(self) -> None:
         self._time_run += self.config.timestep
         self.diagnostics.store(time=self._time_run, state=self.state)
 
     @dace_inhibitor
-    def _end_of_step_actions(self, step: int):
+    def _end_of_step_actions(self, step: int) -> None:
         """
         Gather operations unrelated to computation.
+
         Using a method allows those actions to be removed from the orchestration path.
         """
         if __debug__:
@@ -771,7 +769,7 @@ class Driver:
             self.diagnostics.store(time=self.time, state=self.state)
             ndsl_log.info(f"diagnostics for step {self.time} finished")
         if (
-            self.config.safety_check_frequency
+            self.config.safety_check_frequency is not None
             and ((step + 1) % self.config.safety_check_frequency) == 0
         ):
             self.safety_checker.check_state(self.state.dycore_state)
@@ -790,7 +788,7 @@ class Driver:
         steps_count: int,
         timer: Timer,
         dt: Float,
-    ):
+    ) -> None:
         """Start of code path where performance is critical.
 
         This function must remain orchestrateable by DaCe (e.g.
@@ -822,7 +820,7 @@ class Driver:
                     )
             self._end_of_step_actions(step)
 
-    def step_all(self):
+    def step_all(self) -> None:
         ndsl_log.info("integrating driver forward in time")
         with self.performance_collector.total_timer.clock("total"):
             self.profiler.enable()
@@ -839,7 +837,7 @@ class Driver:
                 {self.comm.Get_rank()}.prof"
             )
 
-    def _write_performance_json_output(self):
+    def _write_performance_json_output(self) -> None:
         self.performance_collector.write_out_performance(
             self.config.stencil_config.compilation_config.backend,
             self.config.stencil_config.dace_config.is_dace_orchestrated(),
@@ -847,8 +845,8 @@ class Driver:
         )
 
     @dace_inhibitor
-    def cleanup(self):
-        ndsl_log.info("cleaning up driver")
+    def cleanup(self) -> None:
+        ndsl_log.info("Cleaning up driver.")
         self.performance_collector.write_out_rank_0(
             self.config.stencil_config.compilation_config.backend,
             self.config.stencil_config.dace_config.is_dace_orchestrated(),
@@ -876,14 +874,14 @@ class Driver:
         self.comm_config.cleanup(self.comm)
 
 
-def log_subtile_location(partitioner: TilePartitioner, rank: int):
+def log_subtile_location(partitioner: TilePartitioner, rank: int) -> None:
     location_info = {
         "north": partitioner.on_tile_top(rank),
         "south": partitioner.on_tile_bottom(rank),
         "east": partitioner.on_tile_right(rank),
         "west": partitioner.on_tile_left(rank),
     }
-    ndsl_log.info(f"running on rank {rank} with subtile location {location_info}")
+    ndsl_log.info(f"Running on rank {rank} with subtile location {location_info}.")
 
 
 def _setup_factories(
