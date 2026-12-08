@@ -44,9 +44,6 @@ target-version = ["py312"]
 commit = "True"
 current_version = "0.2.0"
 
-[tool.distutils.bdist_wheel]
-universal = 1
-
 [tool.flake8]
 exclude = ["docs"]
 extend-ignore = ["W503", "E302", "E203", "F841", "F401", "E501", "E721"]
