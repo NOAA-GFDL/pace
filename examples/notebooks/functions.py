@@ -11,6 +11,7 @@ from matplotlib import animation
 from units_config import units
 
 from ndsl import (
+    Backend,
     CompilationConfig,
     CubedSphereCommunicator,
     CubedSpherePartitioner,
@@ -24,8 +25,8 @@ from ndsl import (
     StencilFactory,
     SubtileGridSizer,
     TilePartitioner,
+    backend_python,
 )
-from ndsl.config import Backend, backend_python
 from ndsl.constants import I_DIM, I_INTERFACE_DIM, J_DIM, J_INTERFACE_DIM, K_DIM, RADIUS
 from ndsl.grid import (
     AngleGridData,

@@ -3,6 +3,7 @@ from typing import Dict
 import numpy as np
 
 from ndsl import (
+    Backend,
     CubedSphereCommunicator,
     CubedSpherePartitioner,
     MPIComm,
@@ -12,7 +13,6 @@ from ndsl import (
     TileCommunicator,
     TilePartitioner,
 )
-from ndsl.config import Backend
 from ndsl.grid import GridData, MetricTerms
 from pyfv3 import DycoreState
 from pyfv3.initialization.test_cases.initialize_baroclinic import init_baroclinic_state

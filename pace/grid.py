@@ -6,9 +6,8 @@ from typing import ClassVar, Optional, Tuple
 import f90nml
 import xarray as xr
 
-from ndsl import QuantityFactory, ndsl_log
+from ndsl import Backend, QuantityFactory, ndsl_log
 from ndsl.comm.partitioner import get_tile_index
-from ndsl.config import Backend
 from ndsl.constants import I_INTERFACE_DIM, J_INTERFACE_DIM
 from ndsl.grid import (
     AngleGridData,

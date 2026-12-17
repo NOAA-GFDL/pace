@@ -2,6 +2,7 @@ import numpy as np
 import xarray as xr
 
 from ndsl import (
+    Backend,
     CubedSphereCommunicator,
     CubedSpherePartitioner,
     LocalComm,
@@ -9,7 +10,6 @@ from ndsl import (
     SubtileGridSizer,
     TilePartitioner,
 )
-from ndsl.config import Backend
 from pace import FortranRestartInit, GeneratedGridConfig, NullComm
 from pyshield import PHYSICS_PACKAGES
 from tests.paths import REPO_ROOT

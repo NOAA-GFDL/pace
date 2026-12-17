@@ -1,7 +1,7 @@
 import f90nml
 import numpy as np
 
-from ndsl.config import Backend
+from ndsl import Backend
 from pace import NullComm
 from pyfv3 import DynamicalCore
 from pyfv3.wrappers import GeosDycoreWrapper
