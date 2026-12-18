@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pyfv3.initialization.analytic_init as ai
 from ndsl import (
+    Backend,
     CompilationConfig,
     CubedSphereCommunicator,
     CubedSpherePartitioner,
@@ -17,7 +18,6 @@ from ndsl import (
     SubtileGridSizer,
     TilePartitioner,
 )
-from ndsl.config import Backend
 from ndsl.grid import DampingCoefficients, GridData, MetricTerms
 from ndsl.performance.timer import NullTimer, Timer
 from ndsl.stencils.testing import assert_same_temporaries, copy_temporaries

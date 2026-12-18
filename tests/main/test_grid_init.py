@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from ndsl import (
+    Backend,
     CubedSphereCommunicator,
     CubedSpherePartitioner,
     Quantity,
@@ -11,7 +12,6 @@ from ndsl import (
     SubtileGridSizer,
     TilePartitioner,
 )
-from ndsl.config import Backend
 from ndsl.grid import MetricTerms
 from pace import NullComm
 

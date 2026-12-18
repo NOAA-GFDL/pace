@@ -9,6 +9,7 @@ from datetime import timedelta
 
 import pyfv3.initialization.analytic_init as ai
 from ndsl import (
+    Backend,
     CompilationConfig,
     CubedSphereCommunicator,
     CubedSpherePartitioner,
@@ -21,7 +22,6 @@ from ndsl import (
     TileCommunicator,
     TilePartitioner,
 )
-from ndsl.config import Backend
 from ndsl.grid import DampingCoefficients, GridData, MetricTerms
 from ndsl.performance.timer import NullTimer
 from pace import NullComm

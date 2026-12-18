@@ -3,8 +3,7 @@ import unittest.mock
 import numpy as np
 import pytest
 
-from ndsl import Quantity
-from ndsl.config import Backend
+from ndsl import Backend, Quantity
 from ndsl.constants import I_DIM, J_DIM, K_DIM
 from pace import SafetyChecker
 

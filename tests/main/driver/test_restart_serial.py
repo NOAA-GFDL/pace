@@ -8,6 +8,7 @@ import xarray as xr
 import yaml
 
 from ndsl import (
+    Backend,
     CubedSphereCommunicator,
     CubedSpherePartitioner,
     Quantity,
@@ -15,7 +16,6 @@ from ndsl import (
     SubtileGridSizer,
     TilePartitioner,
 )
-from ndsl.config import Backend
 from pace import (
     AnalyticInit,
     DriverConfig,

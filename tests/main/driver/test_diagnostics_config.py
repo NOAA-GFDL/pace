@@ -2,8 +2,7 @@ import unittest.mock
 
 import pytest
 
-from ndsl import QuantityFactory, SubtileGridSizer
-from ndsl.config import Backend
+from ndsl import Backend, QuantityFactory, SubtileGridSizer
 from ndsl.constants import I_DIM, J_DIM, K_DIM
 from pace import DiagnosticsConfig
 from pace.diagnostics import MonitorDiagnostics, NullDiagnostics, ZSelect

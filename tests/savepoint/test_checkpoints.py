@@ -8,6 +8,7 @@ import xarray as xr
 import yaml
 
 from ndsl import (
+    Backend,
     CompilationConfig,
     CubedSphereCommunicator,
     CubedSpherePartitioner,
@@ -26,7 +27,6 @@ from ndsl.checkpointer import (
     ThresholdCalibrationCheckpointer,
     ValidationCheckpointer,
 )
-from ndsl.config import Backend
 from ndsl.grid import DampingCoefficients, GridData
 from ndsl.stencils.testing import Grid, TranslateGrid, dataset_to_dict
 from ndsl.testing import perturb

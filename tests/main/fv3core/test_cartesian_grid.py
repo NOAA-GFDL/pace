@@ -3,8 +3,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from ndsl import TileCommunicator, TilePartitioner
-from ndsl.config import Backend
+from ndsl import Backend, TileCommunicator, TilePartitioner
 from ndsl.constants import PI
 from ndsl.grid import MetricTerms
 from pace import NullComm

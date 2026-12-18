@@ -9,13 +9,13 @@ import f90nml
 
 import pyfv3.initialization.analytic_init as analytic_init
 from ndsl import (
+    Backend,
     CompilationConfig,
     DaceConfig,
     QuantityFactory,
     StencilConfig,
     StencilFactory,
 )
-from ndsl.config import Backend
 from ndsl.grid import DampingCoefficients, DriverGridData, GridData
 from ndsl.stencils.testing import TranslateGrid, grid
 from ndsl.typing import Communicator
