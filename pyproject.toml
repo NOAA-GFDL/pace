@@ -71,10 +71,11 @@ module = [
   # We currently can't type stencils
   "pyfv3.stencils.*",
   "pyshield.stencils.*",
-  # NDSL 2026.07.00 ships with a type error in `ndsl.dsl.stencil.py`.
-  # The type error is already fixed and this ignore can be removed when
-  # updating pace to the next version of NDSL.
-  "ndsl.dsl.*"
+  # pyFV3 ships with an error in the translate test of fvdynamics.
+  # This exception can be removed once
+  # https://github.com/NOAA-GFDL/pyFV3/pull/176
+  # is merged and we pull a new version of pyFV3.
+  "pyfv3.testing.translate_fvdynamics"
 ]
 
 [tool.setuptools]
